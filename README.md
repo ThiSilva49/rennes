@@ -71,3 +71,11 @@ Desenvolvido por **Thiago Silva**
 - LinkedIn: [thiago-silva49](https://www.linkedin.com/in/thiago-silva49/)
 
 ⭐ Se curtiu o projeto, deixe uma estrela!
+
+---
+
+## 🎓 Demonstração para apresentação
+
+A pasta [`demo/`](demo/index.html) tem uma versão do site que funciona sozinha, num único arquivo HTML, com 12 peças de exemplo e pedidos fictícios. Não precisa de Supabase nem de `npm install`: é só abrir o `demo/index.html` no navegador.
+
+Dá para mostrar a vitrine com a arara 3D, os filtros da loja, a página do produto, a sacola, a finalização do pedido (com a mensagem para o WhatsApp) e o painel admin com relatórios, pedidos e estoque. Os pedidos feitos na demo aparecem no painel e baixam o estoque na hora.
