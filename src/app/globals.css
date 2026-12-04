@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-nevoa font-sans text-ameixa antialiased; }
+  h1, h2, h3 { @apply font-display font-extrabold leading-[0.9] tracking-[-0.01em]; }
+  :focus-visible { @apply outline-none ring-2 ring-hibisco ring-offset-2 ring-offset-nevoa; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] font-semibold transition disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primario { @apply btn bg-hibisco text-white hover:bg-hibisco-escuro active:translate-y-px; }
+  .btn-secundario { @apply btn border-2 border-ameixa/15 hover:border-ameixa; }
+  .input { @apply w-full rounded-xl border border-ameixa/15 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-hibisco focus:ring-4 focus:ring-hibisco/10; }
+  .label { @apply mb-1.5 block text-sm font-semibold text-ameixa; }
+  .card { @apply rounded-2xl bg-white shadow-[0_1px_2px_rgba(42,22,48,.06)] ring-1 ring-ameixa/[.07]; }
+}
+
+/* ---------- Animações ---------- */
+@keyframes palavra-sobe { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes aparece { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes arara-desce { from { opacity: 0; transform: translateY(-36px); } to { opacity: 1; transform: none; } }
+/* peça balançando no cabide até parar */
+@keyframes balanco {
+  0% { transform: rotate(16deg); } 28% { transform: rotate(-9deg); } 50% { transform: rotate(5deg); }
+  70% { transform: rotate(-2.5deg); } 86% { transform: rotate(1deg); } 100% { transform: rotate(0); }
+}
+/* card sendo pendurado ao entrar na tela */
+@keyframes pendurar {
+  0% { opacity: 0; transform: translateY(-18px) rotate(-3deg); }
+  60% { opacity: 1; transform: translateY(2px) rotate(1.2deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes pulso { 0%, 100% { transform: scale(1); } 35% { transform: scale(1.35); } 60% { transform: scale(.92); } }
+@keyframes desenhar { to { stroke-dashoffset: 0; } }
+@keyframes estoura { 0% { transform: scale(.4); opacity: 0; } 60% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
+
+@layer utilities {
+  .palavra { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+  .palavra > span { display: inline-block; animation: palavra-sobe .8s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 70ms + 100ms); }
+  .entra { animation: aparece .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--atraso, 0ms); }
+  .arara-entra { animation: arara-desce .9s cubic-bezier(.2,.8,.2,1) .25s both; }
+  .balanca { transform-origin: 50% 0; animation: balanco 2.2s cubic-bezier(.3,.6,.4,1) both; animation-delay: calc(var(--i, 0) * 90ms + 600ms); }
+  .revelar[data-estado='espera'] > * { opacity: 0; }
+  .revelar[data-estado='visivel'] > * { transform-origin: 50% 0; animation: pendurar .8s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 80ms); }
+  .pulsa { animation: pulso .5s ease-out; }
+  .estoura { animation: estoura .5s cubic-bezier(.2,.8,.2,1) both; }
+  .desenha { stroke-dasharray: 40; stroke-dashoffset: 40; animation: desenhar .45s .35s ease-out forwards; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
