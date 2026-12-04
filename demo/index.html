@@ -8,11 +8,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@600;800;900&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: loja de bairro caprichosa — calorosa, vendedora, sem exagero.
-   IDEA: a arara da loja — peças em cabides, etiquetas de preço com furo e cordão.
-   PICTURE: arara 3D giratória com as peças ilustradas penduradas.
-   COLOUR and TYPE: névoa lilás, ameixa, hibisco de acento, frevo nas promoções; Darker Grotesque + Figtree.
-   LAYOUT: site completo — cabeçalho, vitrine, catálogo, produto, sacola, painel admin, rodapé. */
 :root{color-scheme:light dark;
   --bg:light-dark(#F3F0F7,#170d1b);--lilas:light-dark(#E4DCEE,#2a1d30);--ink:light-dark(#2A1630,#F3F0F7);
   --suave:light-dark(#6E5A74,#b9a8bf);--card:light-dark(#fff,#22152a);--line:light-dark(rgba(42,22,48,.12),rgba(243,240,247,.14));
@@ -42,7 +37,6 @@ nav.menu{display:flex;gap:20px;font-weight:500;font-size:15px}nav.menu a:hover{c
 .l{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
 .card{background:var(--card);border-radius:18px;box-shadow:0 0 0 1px var(--line)}
 .muted{color:var(--suave)}
-/* foto ilustrada */
 .foto{position:relative;background:var(--lilas);background-image:repeating-linear-gradient(45deg,rgba(42,22,48,.035) 0 2px,transparent 2px 7px);overflow:hidden;display:grid;place-items:center}
 .foto svg{width:78%;height:auto;max-height:92%;transition:transform .5s}
 .prod:hover .foto svg{transform:scale(1.05) rotate(-1.5deg)}
@@ -54,7 +48,6 @@ nav.menu{display:flex;gap:20px;font-weight:500;font-size:15px}nav.menu a:hover{c
 .prod .etq{right:12px;bottom:12px}.prod h3{font:600 15px/1.3 Figtree,sans-serif;margin-top:12px}.prod:hover h3{color:var(--hib)}
 .esg{position:absolute;left:12px;top:12px;background:var(--escuro);color:#fff;border-radius:99px;font-size:12px;padding:4px 12px;font-weight:600}
 .prod.off .foto svg{opacity:.45;filter:grayscale(1)}
-/* hero e arara */
 .hero{display:grid;grid-template-columns:.9fr 1.1fr;gap:16px;align-items:center;padding:20px 0 30px}
 .hero h1{font-size:clamp(3rem,6.4vw,5.8rem);font-weight:900}
 .arara{position:relative;height:480px;overflow-x:clip;perspective:1200px;cursor:grab;touch-action:pan-y;user-select:none}
@@ -71,7 +64,6 @@ nav.menu{display:flex;gap:20px;font-weight:500;font-size:15px}nav.menu a:hover{c
 .passos ol{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .passos li{display:flex;gap:16px}.passos li>span{font:900 56px/1 "Darker Grotesque",sans-serif;color:var(--hib)}
 .passos b{font:800 28px/1 "Darker Grotesque",sans-serif;display:block;margin-bottom:6px}
-/* produto */
 .pp{display:grid;grid-template-columns:1fr 1fr;gap:44px;padding:28px 0}
 .pp .foto{aspect-ratio:3/4;border-radius:28px;box-shadow:0 18px 40px -18px rgba(42,22,48,.45)}
 .op{display:flex;flex-wrap:wrap;gap:8px}
@@ -80,11 +72,9 @@ nav.menu{display:flex;gap:20px;font-weight:500;font-size:15px}nav.menu a:hover{c
 .bola{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;box-shadow:0 0 0 1px var(--line)}
 .qtd{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:99px}
 .qtd button{border:0;background:none;width:44px;height:44px;cursor:pointer;font-size:18px}.qtd span{width:24px;text-align:center}
-/* sacola */
 .sac{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:40px;padding:36px 0}
 .item{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
 .item .foto{width:84px;height:112px;border-radius:12px;flex:none}
-/* painel */
 .adm{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;padding:28px 0;align-items:start}
 .lado{position:sticky;top:90px;display:flex;flex-direction:column;gap:4px}
 .lado a{padding:11px 14px;border-radius:10px;font-size:15px}.lado a.on{background:var(--ink);color:var(--bg)}.lado a:not(.on):hover{background:var(--lilas)}
@@ -108,7 +98,6 @@ footer .wrap{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:32px;padding-t
 @keyframes estoura{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.08);opacity:1}}
 @keyframes entra{from{opacity:0;transform:translateY(12px)}}
 .entra{animation:entra .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--atraso,0ms)}
-/* animações do site completo: título palavra por palavra, arara descendo, peça balançando no cabide, card sendo pendurado */
 @keyframes palavra-sobe{from{transform:translateY(105%)}to{transform:none}}
 @keyframes arara-desce{from{opacity:0;transform:translateY(-36px)}}
 @keyframes balanco{0%{transform:rotate(16deg)}28%{transform:rotate(-9deg)}50%{transform:rotate(5deg)}70%{transform:rotate(-2.5deg)}86%{transform:rotate(1deg)}100%{transform:rotate(0)}}
@@ -180,7 +169,6 @@ const catNome=s=>(CATS.find(c=>c[0]===s)||['',''])[1];
 const corLabel=c=>C[c][0];
 const desc=v=>v.t+' / '+corLabel(v.c);
 
-// ilustração da peça em SVG (cabide + roupa com luz e sombra)
 const FORMAS={
  vestido:['M80 46Q100 60 120 46L132 50 134 112 162 236Q100 248 38 236L66 112 68 50Z','<path d="M66 112Q100 121 134 112" fill="none" stroke="#000" stroke-opacity=".15" stroke-width="2"/>'],
  blusa:['M72 48Q100 64 128 48L168 74 156 102 138 92 140 196Q100 204 60 196L62 92 44 102 32 74Z',''],
@@ -199,7 +187,6 @@ const etq=p=>`<span class="etq ${p.pr?'promo':''}">${p.pr?`<s>${brl(p.p)}</s>`:'
 const estoqueTotal=p=>p.var.reduce((s,v)=>s+v.e,0);
 const card=(p,i)=>{const off=estoqueTotal(p)===0,nc=p.cores.length;return `<a href="#p-${p.s}" class="prod ${off?'off':''}" style="--i:${i%4}"><div class="foto">${peca(p)}${etq(p)}${off?'<span class="esg">Esgotado</span>':''}</div><h3>${esc(p.n)}</h3><span class="muted" style="font-size:14px">${p.u?'Tamanho único':nc+(nc>1?' cores':' cor')}</span></a>`};
 
-// pedidos de exemplo dos últimos 30 dias
 const NOMES=['Ana Paula','Bruna Costa','Camila Rocha','Daniela Lima','Eduarda Melo','Fernanda Alves','Gabriela Nunes','Helena Duarte','Isabela Freitas','Juliana Ramos','Larissa Moura','Mariana Teles','Natália Pires','Priscila Gomes','Renata Barros','Tatiane Souza'];
 const STATUS=['pendente','confirmado','enviado','entregue','cancelado'];
 const PAG={pix:'Pix',cartao:'Cartão',dinheiro:'Dinheiro'};
@@ -215,7 +202,6 @@ for(let k=0;k<46;k++){
 PED.sort((a,b)=>a.dt-b.dt).forEach((p,i)=>p.id=101+i);PED.reverse();
 const totalPed=p=>p.itens.reduce((s,i)=>s+i.q*i.u,0);
 
-// sacola (fica salva no navegador)
 const varDe=id=>{for(const p of PROD){const v=p.var.find(v=>v.id===id);if(v)return{p,v}}return null};
 let sac=[];try{sac=JSON.parse(localStorage.getItem('lennes-demo-sacola'))||[]}catch(e){}
 sac=sac.filter(i=>i&&varDe(i.id));
@@ -225,7 +211,6 @@ const salvar=()=>{try{localStorage.setItem('lennes-demo-sacola',JSON.stringify(s
 const app=document.getElementById('app');
 let filtro={cat:'',tam:'',q:'',ordem:''},sel={},anim=0,concluido=null,periodo=30;
 
-// título que sobe palavra por palavra, como quem levanta uma peça da arara
 const titulo=t=>`<h1 aria-label="${t}">${t.split(' ').map((p,i)=>`<span aria-hidden="true" class="palavra"><span style="--i:${i}">${p}</span></span>`).join(' ')}</h1>`;
 function inicio(){
   const dest=PROD.filter(p=>p.dest).slice(0,6);
@@ -357,9 +342,7 @@ function painel(aba){
 }
 
 const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
-// número do painel: em dinheiro o "R$" fica menor para caber no card
 const fmtK=(v,m)=>m?`<span style="font-size:.5em;margin-right:4px">R$</span>${Number(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}`:Math.round(v).toLocaleString('pt-BR');
-// conta do zero até o valor ao abrir a página
 function contadores(){
   if(reduz)return;
   document.querySelectorAll('[data-cont]').forEach(el=>{
@@ -367,7 +350,6 @@ function contadores(){
     const t=agora=>{if(!el.isConnected)return;const k=Math.min((agora-ini)/1100,1);el.innerHTML=fmtK(alvo*(1-Math.pow(1-k,4)),m);if(k<1)requestAnimationFrame(t)};
     el.innerHTML=fmtK(0,m);requestAnimationFrame(t)});
 }
-// cards "pendurados" quando entram na tela
 let observadores=[];
 function revelar(animar){
   observadores.forEach(o=>o.disconnect());observadores=[];
@@ -377,7 +359,6 @@ function revelar(animar){
     const o=new IntersectionObserver(([e])=>{if(e.isIntersecting){el.dataset.estado='visivel';o.disconnect()}},{rootMargin:'0px 0px -10% 0px'});
     o.observe(el);observadores.push(o)});
 }
-// foto do produto inclina seguindo o mouse, com brilho
 document.addEventListener('pointermove',e=>{
   const el=e.target.closest&&e.target.closest('.inc>div');if(!el||e.pointerType!=='mouse'||reduz)return;
   const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
@@ -400,7 +381,6 @@ function rota(animar=true){
   if(animar)contadores();
   if(h==='inicio')iniciarArara();
 }
-// redesenha a tela sem repetir as animações de entrada (a não ser que peça)
 function rerender(animar){const y=scrollY;rota(!!animar);scrollTo(0,y)}
 addEventListener('hashchange',()=>{rota();scrollTo(0,0)});
 
