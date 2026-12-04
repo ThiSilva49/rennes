@@ -107,8 +107,26 @@ footer .wrap{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:32px;padding-t
 @keyframes pulso{35%{transform:scale(1.35)}60%{transform:scale(.92)}}
 @keyframes estoura{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.08);opacity:1}}
 @keyframes entra{from{opacity:0;transform:translateY(12px)}}
-.entra{animation:entra .6s cubic-bezier(.2,.8,.2,1) both}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.entra{animation:entra .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--atraso,0ms)}
+/* animações do site completo: título palavra por palavra, arara descendo, peça balançando no cabide, card sendo pendurado */
+@keyframes palavra-sobe{from{transform:translateY(105%)}to{transform:none}}
+@keyframes arara-desce{from{opacity:0;transform:translateY(-36px)}}
+@keyframes balanco{0%{transform:rotate(16deg)}28%{transform:rotate(-9deg)}50%{transform:rotate(5deg)}70%{transform:rotate(-2.5deg)}86%{transform:rotate(1deg)}100%{transform:rotate(0)}}
+@keyframes pendurar{0%{opacity:0;transform:translateY(-18px) rotate(-3deg)}60%{opacity:1;transform:translateY(2px) rotate(1.2deg)}100%{opacity:1;transform:none}}
+@keyframes desenhar{to{stroke-dashoffset:0}}
+.palavra{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.palavra>span{display:inline-block;animation:palavra-sobe .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*70ms + 100ms)}
+.arara-entra{animation:arara-desce .9s cubic-bezier(.2,.8,.2,1) .25s both}
+.balanca{display:block;transform-origin:50% 0;animation:balanco 2.2s cubic-bezier(.3,.6,.4,1) both;animation-delay:calc(var(--i,0)*90ms + 600ms)}
+.revelar[data-estado=espera]>*{opacity:0}
+.revelar[data-estado=visivel]>*{transform-origin:50% 0;animation:pendurar .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*80ms)}
+.desenha{stroke-dasharray:40;stroke-dashoffset:40;animation:desenhar .45s .35s ease-out forwards}
+.troca{animation:entra .5s cubic-bezier(.2,.8,.2,1) both}
+.prod .etq{transition:transform .3s;transform-origin:left}.prod:hover .etq{transform:rotate(3deg)}
+.inc{perspective:1000px}.inc>div{position:relative;height:100%;transition:transform .2s ease-out;transform-style:preserve-3d;will-change:transform}
+.inc .brilho{position:absolute;inset:0;border-radius:28px;pointer-events:none;opacity:0;transition:opacity .2s;background:radial-gradient(circle at var(--bx,50%) var(--by,50%),rgba(255,255,255,.35),transparent 55%)}.inc:hover .brilho{opacity:1}
+.sem-anim .entra,.sem-anim .palavra>span,.sem-anim .balanca,.sem-anim .arara-entra,.sem-anim .revelar>*{animation:none!important}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.desenha{stroke-dashoffset:0}}
 @media(max-width:900px){.hero,.pp,.sac,.adm{grid-template-columns:minmax(0,1fr)}.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
   .lado{position:static;flex-direction:row;overflow-x:auto}.lado a,.lado span{flex:none}}
 @media(max-width:600px){nav.menu a+a{display:none}.passos ol,footer .wrap{grid-template-columns:minmax(0,1fr)}.arara{height:440px}.hb{grid-template-columns:96px minmax(0,1fr) 72px}
@@ -179,7 +197,7 @@ function peca(p,cor){
 }
 const etq=p=>`<span class="etq ${p.pr?'promo':''}">${p.pr?`<s>${brl(p.p)}</s>`:''}<b>${brl(preco(p))}</b></span>`;
 const estoqueTotal=p=>p.var.reduce((s,v)=>s+v.e,0);
-const card=(p,i)=>{const off=estoqueTotal(p)===0,nc=p.cores.length;return `<a href="#p-${p.s}" class="prod entra ${off?'off':''}" style="animation-delay:${(i%4)*70}ms"><div class="foto">${peca(p)}${etq(p)}${off?'<span class="esg">Esgotado</span>':''}</div><h3>${esc(p.n)}</h3><span class="muted" style="font-size:14px">${p.u?'Tamanho único':nc+(nc>1?' cores':' cor')}</span></a>`};
+const card=(p,i)=>{const off=estoqueTotal(p)===0,nc=p.cores.length;return `<a href="#p-${p.s}" class="prod ${off?'off':''}" style="--i:${i%4}"><div class="foto">${peca(p)}${etq(p)}${off?'<span class="esg">Esgotado</span>':''}</div><h3>${esc(p.n)}</h3><span class="muted" style="font-size:14px">${p.u?'Tamanho único':nc+(nc>1?' cores':' cor')}</span></a>`};
 
 // pedidos de exemplo dos últimos 30 dias
 const NOMES=['Ana Paula','Bruna Costa','Camila Rocha','Daniela Lima','Eduarda Melo','Fernanda Alves','Gabriela Nunes','Helena Duarte','Isabela Freitas','Juliana Ramos','Larissa Moura','Mariana Teles','Natália Pires','Priscila Gomes','Renata Barros','Tatiane Souza'];
@@ -207,17 +225,19 @@ const salvar=()=>{try{localStorage.setItem('lennes-demo-sacola',JSON.stringify(s
 const app=document.getElementById('app');
 let filtro={cat:'',tam:'',q:'',ordem:''},sel={},anim=0,concluido=null,periodo=30;
 
+// título que sobe palavra por palavra, como quem levanta uma peça da arara
+const titulo=t=>`<h1 aria-label="${t}">${t.split(' ').map((p,i)=>`<span aria-hidden="true" class="palavra"><span style="--i:${i}">${p}</span></span>`).join(' ')}</h1>`;
 function inicio(){
   const dest=PROD.filter(p=>p.dest).slice(0,6);
-  return `<section class="hero"><div><h1 class="entra">Roupa boa, escolhida peça por peça.</h1>
-  <p class="muted entra" style="font-size:18px;max-width:440px;animation-delay:.2s">Vestidos, blusas e calças com o caimento conferido na loja. Peça pelo site e combine a entrega no WhatsApp.</p>
-  <div class="entra" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;animation-delay:.35s"><a href="#loja" class="btn p">Ver todas as peças</a><a href="#painel" class="btn s">Ver o painel da loja</a></div></div>
-  <div><div class="arara" id="arara"><div class="barra"></div><div class="pe" style="left:6%"></div><div class="pe" style="right:6%"></div><div class="giro"><div id="roda" style="position:absolute;inset:0;transform-style:preserve-3d">
-  ${dest.map(p=>`<div><a href="#p-${p.s}" draggable="false"><div class="foto">${peca(p)}</div><div class="nome"><span>${esc(p.n)}</span>${etq(p)}</div></a></div>`).join('')}
+  return `<section class="hero"><div>${titulo('Roupa boa, escolhida peça por peça.')}
+  <p class="muted entra" style="font-size:18px;max-width:440px;--atraso:550ms">Vestidos, blusas e calças com o caimento conferido na loja. Peça pelo site e combine a entrega no WhatsApp.</p>
+  <div class="entra" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;--atraso:700ms"><a href="#loja" class="btn p">Ver todas as peças</a><a href="#painel" class="btn s">Ver o painel da loja</a></div></div>
+  <div class="arara-entra"><div class="arara" id="arara"><div class="barra"></div><div class="pe" style="left:6%"></div><div class="pe" style="right:6%"></div><div class="giro"><div id="roda" style="position:absolute;inset:0;transform-style:preserve-3d">
+  ${dest.map((p,i)=>`<div><a href="#p-${p.s}" draggable="false" class="balanca" style="--i:${i}"><div class="foto">${peca(p)}</div><div class="nome"><span>${esc(p.n)}</span>${etq(p)}</div></a></div>`).join('')}
   </div></div></div><p class="muted" style="text-align:center;font-size:14px;margin:0">Arraste a arara para ver as peças</p></div></section>
-  <section style="padding-top:30px"><div class="cats">${CATS.map(c=>`<a href="#loja" data-cat="${c[0]}">${c[1]}</a>`).join('')}</div></section>
+  <section style="padding-top:30px"><div class="cats revelar">${CATS.map((c,i)=>`<a href="#loja" data-cat="${c[0]}" style="--i:${i}">${c[1]}</a>`).join('')}</div></section>
   <section style="padding-top:72px"><div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:28px"><h2 style="font-size:clamp(2.6rem,5vw,3.6rem)">Chegou agora</h2><a href="#loja" style="color:var(--hib);font-weight:600">Ver tudo</a></div>
-  <div class="grade">${PROD.slice(0,8).map(card).join('')}</div></section>
+  <div class="grade revelar">${PROD.slice(0,8).map(card).join('')}</div></section>
   <section style="margin-top:88px" class="passos"><h2 style="font-size:clamp(2.4rem,4.5vw,3.2rem)">Como comprar</h2><ol>
   <li><span>1</span><div><b>Escolha</b><p class="muted" style="margin:0">Separe as peças na sacola com cor e tamanho.</p></div></li>
   <li><span>2</span><div><b>A gente separa</b><p class="muted" style="margin:0">Seu pedido entra na hora e as peças ficam guardadas pra você.</p></div></li>
@@ -232,7 +252,7 @@ function iniciarArara(){
   const tick=()=>{
     if(!s.drag){s.v+=(((red||s.pausa)?0:.08)-s.v)*.05;s.a+=s.v}
     roda.style.transform=`translateZ(${-raio}px) rotateY(${s.a}deg)`;
-    cards.forEach((c,i)=>{const r=(((i*passo+s.a)%360)+360)%360,f=Math.cos(r*Math.PI/180);c.style.filter=`brightness(${.55+.45*Math.max(f,0)})`;c.style.zIndex=Math.round(f*100);c.style.pointerEvents=f>.5?'auto':'none'});
+    cards.forEach((c,i)=>{const r=(((i*passo+s.a)%360)+360)%360,f=Math.cos(r*Math.PI/180);c.style.filter=`brightness(${.55+.45*Math.max(f,0)}) saturate(${.6+.4*Math.max(f,0)})`;c.style.zIndex=Math.round(f*100);c.style.pointerEvents=f>.5?'auto':'none'});
     anim=requestAnimationFrame(tick)};
   anim=requestAnimationFrame(tick);
   el.onpointerdown=e=>{s.drag=1;s.x=e.clientX;s.mov=0};
@@ -254,13 +274,13 @@ function loja(){
    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="l" style="margin:0 6px 0 0">Tamanho</span>${ch('tam','','Todos')}${['Único',...TAMS].map(t=>ch('tam',t,t)).join('')}</div>
    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="l" style="margin:0 6px 0 0">Ordenar</span>${ch('ordem','','Novidades')}${ch('ordem','menor','Menor preço')}${ch('ordem','maior','Maior preço')}</div>
   </div><p class="muted" style="font-size:14px">${l.length} ${l.length===1?'peça':'peças'}</p>
-  ${l.length?`<div class="grade">${l.map(card).join('')}</div>`:'<p class="muted" style="text-align:center;padding:80px 0">Nenhuma peça encontrada com esses filtros.</p>'}</section>`;
+  ${l.length?`<div class="grade revelar">${l.map(card).join('')}</div>`:'<p class="muted" style="text-align:center;padding:80px 0">Nenhuma peça encontrada com esses filtros.</p>'}</section>`;
 }
 function produto(p){
   if(sel.p!==p.s){const c=p.cores.find(c=>p.var.some(v=>v.c===c&&v.e>0))||p.cores[0];sel={p:p.s,cor:c,tam:p.u?'Único':null,q:1,ok:0}}
   const v=p.var.find(v=>v.c===sel.cor&&v.t===sel.tam),disp=v&&v.e>0;
   return `<nav class="muted" style="font-size:13px;padding-top:24px"><a href="#loja" data-cat="">Loja</a> / <a href="#loja" data-cat="${p.c}">${catNome(p.c)}</a> / ${esc(p.n)}</nav>
-  <section class="pp"><div class="foto" id="fotoP">${peca(p,sel.cor)}</div>
+  <section class="pp"><div class="inc" style="aspect-ratio:3/4"><div><div class="foto" id="fotoP" style="height:100%"><div class="${sel.troca?'troca':''}" style="display:grid;place-items:center;width:100%;height:100%">${peca(p,sel.cor)}</div></div><div class="brilho"></div></div></div>
   <div><h1 style="font-size:clamp(3rem,6vw,4.6rem)">${esc(p.n)}</h1>
    <div style="display:flex;gap:12px;align-items:baseline;margin-top:14px"><b style="font:800 40px/1 'Darker Grotesque',sans-serif;${p.pr?'color:var(--hib)':''}">${brl(preco(p))}</b>${p.pr?`<s class="muted">${brl(p.p)}</s>`:''}</div>
    <p class="muted" style="font-size:14px;margin:4px 0 0">ou 3x de ${brl(preco(p)/3)} sem juros no cartão</p>
@@ -272,17 +292,17 @@ function produto(p){
    ${sel.ok?'<a href="#sacola" style="display:block;text-align:center;margin-top:12px;color:var(--hib);text-decoration:underline;font-size:14px">Ir para a sacola</a>':''}
    <div style="margin-top:36px;padding-top:22px;border-top:1px solid var(--line)"><h3 style="font-size:26px">Sobre a peça</h3><p class="muted">${esc(p.d)}</p></div>
   </div></section>
-  <section style="padding-top:40px"><h2 style="font-size:40px;margin-bottom:24px">Combina com</h2><div class="grade">${PROD.filter(x=>x.c!==p.c).slice(0,4).map(card).join('')}</div></section>`;
+  <section style="padding-top:40px"><h2 style="font-size:40px;margin-bottom:24px">Combina com</h2><div class="grade revelar">${PROD.filter(x=>x.c!==p.c).slice(0,4).map(card).join('')}</div></section>`;
 }
 function sacola(){
-  if(concluido)return `<section style="max-width:520px;margin:0 auto;padding:80px 0;text-align:center"><div class="ok"><svg viewBox="0 0 24 24" width="40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-   <h1 style="font-size:48px;margin-top:24px">Pedido #${concluido.id} recebido!</h1><p class="muted">Suas peças já estão separadas e o estoque foi atualizado. Envie o pedido no WhatsApp para combinar o pagamento e a entrega.</p>
+  if(concluido)return `<section style="max-width:520px;margin:0 auto;padding:80px 0;text-align:center"><div class="ok"><svg viewBox="0 0 24 24" width="40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path class="desenha" d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+   <h1 class="entra" style="font-size:48px;margin-top:24px;--atraso:450ms">Pedido #${concluido.id} recebido!</h1><p class="muted">Suas peças já estão separadas e o estoque foi atualizado. Envie o pedido no WhatsApp para combinar o pagamento e a entrega.</p>
    <a class="btn p" style="background:#0f7a4d;margin-top:20px" href="https://wa.me/?text=${encodeURIComponent(concluido.msg)}">Enviar no WhatsApp</a>
    <p><a href="#painel-pedidos" style="color:var(--hib);text-decoration:underline">Ver o pedido no painel da loja</a></p></section>`;
   if(!sac.length)return `<section style="text-align:center;padding:100px 0"><h1 style="font-size:44px">Sua sacola está vazia</h1><a href="#loja" class="btn p" style="margin-top:28px">Ver produtos</a></section>`;
   const sub=sac.reduce((s,i)=>s+preco(varDe(i.id).p)*i.q,0);
   return `<section class="sac"><div><h1 style="font-size:52px">Sacola</h1><div style="margin-top:20px;border-top:1px solid var(--line)">
-   ${sac.map(i=>{const {p,v}=varDe(i.id);return `<div class="item"><a href="#p-${p.s}" class="foto">${peca(p,v.c)}</a><div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between;gap:12px"><div><b style="font-weight:600">${esc(p.n)}</b><div class="muted" style="font-size:14px">Tamanho ${v.t}, ${corLabel(v.c)}</div></div><b style="white-space:nowrap;font-weight:600">${brl(preco(p)*i.q)}</b></div>
+   ${sac.map((i,n)=>{const {p,v}=varDe(i.id);return `<div class="item entra" style="--atraso:${n*60}ms"><a href="#p-${p.s}" class="foto">${peca(p,v.c)}</a><div style="flex:1;display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between;gap:12px"><div><b style="font-weight:600">${esc(p.n)}</b><div class="muted" style="font-size:14px">Tamanho ${v.t}, ${corLabel(v.c)}</div></div><b style="white-space:nowrap;font-weight:600">${brl(preco(p)*i.q)}</b></div>
    <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center"><div class="qtd"><button data-sq="${i.id}" data-d="-1" aria-label="Diminuir">−</button><span>${i.q}</span><button data-sq="${i.id}" data-d="1" aria-label="Aumentar">+</button></div><button class="chip" data-rm="${i.id}">Remover</button></div></div></div>`}).join('')}</div></div>
    <form id="checkout" class="card" style="padding:24px;display:grid;gap:14px;align-self:start"><h2 style="font-size:30px">Finalizar pedido</h2>
     <div><label class="l" for="cn">Nome *</label><input class="input" id="cn" value="Maria Exemplo"></div>
@@ -311,7 +331,7 @@ function painel(aba){
     const baixo=PROD.flatMap(p=>p.var.filter(v=>v.e<=3).map(v=>({p,v}))).sort((a,b)=>a.v.e-b.v.e).slice(0,8);
     corpo=`<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin-bottom:22px"><h1 style="font-size:44px">Relatórios</h1><div style="display:flex;gap:6px">${[7,30].map(d=>`<button class="chip ${d===periodo?'on':''}" data-per="${d}">${d} dias</button>`).join('')}</div></div>
     ${pend?`<a href="#painel-pedidos" style="display:block;background:#fdf3d7;color:#7a5200;border-radius:12px;padding:14px 16px;margin-bottom:18px;font-size:14px">Você tem ${pend} ${pend===1?'pedido pendente':'pedidos pendentes'} para confirmar.</a>`:''}
-    <div class="kpis">${[['Faturamento',brl(fat)],['Pedidos',ps.length],['Peças vendidas',pecas],['Ticket médio',brl(ps.length?fat/ps.length:0)]].map(([r,v])=>`<div class="card kpi"><p class="muted">${r}</p><b>${v}</b></div>`).join('')}</div>
+    <div class="kpis">${[['Faturamento',fat,1],['Pedidos',ps.length,0],['Peças vendidas',pecas,0],['Ticket médio',ps.length?fat/ps.length:0,1]].map(([r,v,m],i)=>`<div class="card kpi entra" style="--atraso:${i*80}ms"><p class="muted">${r}</p><b data-cont="${v}" data-moeda="${m}">${fmtK(v,m)}</b></div>`).join('')}</div>
     <section class="card" style="padding:22px;margin-top:18px"><h2 style="font-size:28px;margin-bottom:12px">Faturamento por dia</h2><div class="dias">${dias.map(d=>`<div style="height:${d.t/mx*100}%" data-t="${d.l}: ${brl(d.t)}" title="${d.l}: ${brl(d.t)}"></div>`).join('')}</div><div class="eixo muted"><span>${dias[0].l}</span><span>${dias[dias.length-1].l}</span></div></section>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px;margin-top:18px">
      <section class="card" style="padding:22px"><h2 style="font-size:28px;margin-bottom:10px">Mais vendidos</h2>${barras(top,v=>v+' peças')}</section>
@@ -336,8 +356,37 @@ function painel(aba){
   <div><p class="muted" style="font-size:13px;margin:0 0 6px">Na versão real, esta área exige login. Os pedidos são de exemplo.</p>${corpo}</div></div>`;
 }
 
-function rota(){
+const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// número do painel: em dinheiro o "R$" fica menor para caber no card
+const fmtK=(v,m)=>m?`<span style="font-size:.5em;margin-right:4px">R$</span>${Number(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}`:Math.round(v).toLocaleString('pt-BR');
+// conta do zero até o valor ao abrir a página
+function contadores(){
+  if(reduz)return;
+  document.querySelectorAll('[data-cont]').forEach(el=>{
+    const alvo=+el.dataset.cont,m=el.dataset.moeda==='1',ini=performance.now();if(!alvo)return;
+    const t=agora=>{if(!el.isConnected)return;const k=Math.min((agora-ini)/1100,1);el.innerHTML=fmtK(alvo*(1-Math.pow(1-k,4)),m);if(k<1)requestAnimationFrame(t)};
+    el.innerHTML=fmtK(0,m);requestAnimationFrame(t)});
+}
+// cards "pendurados" quando entram na tela
+let observadores=[];
+function revelar(animar){
+  observadores.forEach(o=>o.disconnect());observadores=[];
+  document.querySelectorAll('.revelar').forEach(el=>{
+    if(!animar||reduz||!window.IntersectionObserver){el.dataset.estado='visivel';return}
+    el.dataset.estado='espera';
+    const o=new IntersectionObserver(([e])=>{if(e.isIntersecting){el.dataset.estado='visivel';o.disconnect()}},{rootMargin:'0px 0px -10% 0px'});
+    o.observe(el);observadores.push(o)});
+}
+// foto do produto inclina seguindo o mouse, com brilho
+document.addEventListener('pointermove',e=>{
+  const el=e.target.closest&&e.target.closest('.inc>div');if(!el||e.pointerType!=='mouse'||reduz)return;
+  const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  el.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg)`;el.style.setProperty('--bx',(x+.5)*100+'%');el.style.setProperty('--by',(y+.5)*100+'%')});
+document.addEventListener('pointerout',e=>{const el=e.target.closest&&e.target.closest('.inc>div');if(el&&!el.contains(e.relatedTarget))el.style.transform=''});
+
+function rota(animar=true){
   cancelAnimationFrame(anim);
+  app.classList.toggle('sem-anim',!animar);
   const h=location.hash.slice(1)||'inicio';
   if(h!=='sacola')concluido=null;
   let html;
@@ -347,9 +396,12 @@ function rota(){
   else if(h.startsWith('painel'))html=painel(['painel','painel-pedidos','painel-estoque','painel-produtos'].includes(h)?h:'painel');
   else html=inicio();
   app.innerHTML=html;
+  revelar(animar);
+  if(animar)contadores();
   if(h==='inicio')iniciarArara();
 }
-function rerender(){const y=scrollY;rota();scrollTo(0,y)}
+// redesenha a tela sem repetir as animações de entrada (a não ser que peça)
+function rerender(animar){const y=scrollY;rota(!!animar);scrollTo(0,y)}
 addEventListener('hashchange',()=>{rota();scrollTo(0,0)});
 
 function voar(){
@@ -362,13 +414,13 @@ function voar(){
 }
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-cat],[data-f],[data-cor],[data-tam],[data-q],#add,[data-sq],[data-rm],[data-per]');if(!t)return;
-  if(t.dataset.cat!==undefined){filtro={cat:t.dataset.cat,tam:'',q:'',ordem:''};if(location.hash==='#loja')rerender();return}
-  if(t.dataset.f){filtro[t.dataset.f]=t.dataset.v;rerender();return}
-  if(t.dataset.per){periodo=+t.dataset.per;rerender();return}
+  if(t.dataset.cat!==undefined){filtro={cat:t.dataset.cat,tam:'',q:'',ordem:''};if(location.hash==='#loja')rerender(1);return}
+  if(t.dataset.f){filtro[t.dataset.f]=t.dataset.v;rerender(1);return}
+  if(t.dataset.per){periodo=+t.dataset.per;rerender(1);return}
   if(t.dataset.sq){const i=sac.find(i=>i.id===+t.dataset.sq),{v}=varDe(i.id);i.q=Math.max(1,Math.min(v.e,i.q+ +t.dataset.d));salvar();rerender();return}
   if(t.dataset.rm){sac=sac.filter(i=>i.id!==+t.dataset.rm);salvar();rerender();return}
   const p=PROD.find(p=>p.s===sel.p);if(!p)return;
-  if(t.dataset.cor){sel.cor=t.dataset.cor;sel.q=1;if(sel.tam&&!p.u&&!(p.var.find(v=>v.c===sel.cor&&v.t===sel.tam)||{}).e)sel.tam=null;rerender();return}
+  if(t.dataset.cor){sel.cor=t.dataset.cor;sel.q=1;if(sel.tam&&!p.u&&!(p.var.find(v=>v.c===sel.cor&&v.t===sel.tam)||{}).e)sel.tam=null;sel.troca=1;rerender();sel.troca=0;return}
   if(t.dataset.tam){sel.tam=t.dataset.tam;sel.q=1;rerender();return}
   const v=p.var.find(v=>v.c===sel.cor&&v.t===sel.tam);
   if(t.dataset.q){sel.q=Math.max(1,Math.min(v?v.e:1,sel.q+ +t.dataset.q));rerender();return}
@@ -378,7 +430,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('submit',e=>{
   e.preventDefault();
-  if(e.target.id==='busca'){filtro.q=e.target.q.value.trim();rerender();return}
+  if(e.target.id==='busca'){filtro.q=e.target.q.value.trim();rerender(1);return}
   if(e.target.id!=='checkout')return;
   const g=id=>document.getElementById(id).value.trim(),erro=m=>document.getElementById('erro').textContent=m,ent=g('ce');
   if(!g('cn')||!g('ct'))return erro('Preencha nome e telefone.');
