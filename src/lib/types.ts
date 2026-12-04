@@ -62,7 +62,6 @@ export type Pedido = {
 
 export type StatusPedido = 'pendente' | 'confirmado' | 'enviado' | 'entregue' | 'cancelado';
 
-// Variação com o produto embutido (variacoes.produto_id é NOT NULL)
 export type VariacaoComProduto = Omit<Variacao, 'produto_id'> & {
   produtos: { id: number; nome: string };
 };

@@ -6,8 +6,6 @@ import type { Produto } from '@/lib/types';
 import { ImagemProduto } from './ImagemProduto';
 import { Etiqueta } from './Etiqueta';
 
-// Arara giratória em CSS 3D: as peças ficam penduradas num círculo e
-// giram devagar. Dá pra arrastar com o mouse ou o dedo.
 export function Arara3D({ produtos }: { produtos: Produto[] }) {
   const pecas = produtos.slice(0, 6);
   const giro = useRef<HTMLDivElement>(null);
@@ -24,14 +22,14 @@ export function Arara3D({ produtos }: { produtos: Produto[] }) {
       const s = estado.current;
       if (!s.arrastando) {
         const alvo = reduzir || s.pausado ? 0 : 0.06;
-        s.vel += (alvo - s.vel) * 0.05;     // inércia depois de soltar
+        s.vel += (alvo - s.vel) * 0.05;
         s.angulo += s.vel;
       }
       if (giro.current) giro.current.style.transform = `translateZ(${-raio}px) rotateY(${s.angulo}deg)`;
       cards.current.forEach((el, i) => {
         if (!el) return;
         const rel = (((i * passo + s.angulo) % 360) + 360) % 360;
-        const frente = Math.cos((rel * Math.PI) / 180);     // 1 = de frente, -1 = atrás
+        const frente = Math.cos((rel * Math.PI) / 180);
         el.style.filter = `brightness(${0.55 + 0.45 * Math.max(frente, 0)}) saturate(${0.6 + 0.4 * Math.max(frente, 0)})`;
         el.style.zIndex = String(Math.round(frente * 100));
         el.style.pointerEvents = frente > 0.5 ? 'auto' : 'none';
@@ -65,7 +63,6 @@ export function Arara3D({ produtos }: { produtos: Produto[] }) {
       onMouseEnter={() => (estado.current.pausado = true)} onMouseLeave={() => (estado.current.pausado = false)}
       aria-label="Arara com peças em destaque"
     >
-      {/* barra da arara */}
       <div aria-hidden className="absolute inset-x-[6%] top-9 h-2 rounded-full bg-gradient-to-b from-[#cfc6d8] via-[#9c8fa6] to-[#6E5A74] shadow-[0_6px_12px_-4px_rgba(42,22,48,.5)]" />
       <div aria-hidden className="absolute left-[6%] top-9 h-[calc(100%-2.25rem)] w-1.5 rounded-full bg-gradient-to-r from-[#9c8fa6] to-[#6E5A74]" />
       <div aria-hidden className="absolute right-[6%] top-9 h-[calc(100%-2.25rem)] w-1.5 rounded-full bg-gradient-to-r from-[#9c8fa6] to-[#6E5A74]" />
@@ -86,7 +83,6 @@ export function Arara3D({ produtos }: { produtos: Produto[] }) {
                 style={{ '--i': i } as React.CSSProperties}
                 className="balanca block"
               >
-                {/* cabide */}
                 <svg aria-hidden viewBox="0 0 120 40" className="mx-auto -mb-1 h-9 w-[120px] text-ameixa-suave">
                   <path d="M60 2c-5 0-8 3-8 7 0 3 2 5 5 6l3 1v6L6 36c-3 1-2 4 1 4h106c3 0 4-3 1-4L60 22" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>

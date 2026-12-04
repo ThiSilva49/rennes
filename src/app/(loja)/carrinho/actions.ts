@@ -12,8 +12,6 @@ export type DadosCliente = {
   observacoes?: string;
 };
 
-// Envia o pedido para o banco. A função criar_pedido valida o estoque,
-// usa o preço do banco (não o do navegador) e baixa o estoque.
 export async function finalizarPedido(
   cliente: DadosCliente,
   itens: { variacao_id: number; quantidade: number }[],

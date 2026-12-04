@@ -1,6 +1,5 @@
 import { brl } from '@/lib/utils';
 
-// Etiqueta de loja: furo + cordão + preço. Usada nos cards e na arara.
 export function Etiqueta({ preco, promocional, className = 'relative' }: { preco: number; promocional?: number | null; className?: string }) {
   const promo = promocional != null && promocional < preco;
   return (

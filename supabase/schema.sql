@@ -1,10 +1,3 @@
--- =====================================================================
--- LENNES — Schema do banco de dados (Supabase / PostgreSQL)
--- Rode este arquivo inteiro no SQL Editor do Supabase.
--- =====================================================================
-
--- ---------- Tabelas ----------
-
 create table if not exists categorias (
   id          bigint generated always as identity primary key,
   nome        text not null,
@@ -27,8 +20,6 @@ create table if not exists produtos (
   created_at         timestamptz not null default now()
 );
 
--- Cada combinação tamanho + cor tem seu próprio estoque.
--- Para produtos de tamanho único, tamanho = 'Único'.
 create table if not exists variacoes (
   id          bigint generated always as identity primary key,
   produto_id  bigint not null references produtos(id) on delete cascade,
@@ -44,8 +35,8 @@ create table if not exists pedidos (
   cliente_telefone  text not null,
   cliente_email     text,
   endereco          text,
-  forma_entrega     text not null default 'retirada',  -- retirada | entrega
-  forma_pagamento   text not null default 'pix',       -- pix | cartao | dinheiro
+  forma_entrega     text not null default 'retirada',
+  forma_pagamento   text not null default 'pix',
   observacoes       text,
   status            text not null default 'pendente'
                     check (status in ('pendente','confirmado','enviado','entregue','cancelado')),
@@ -69,8 +60,6 @@ create index if not exists idx_produtos_categoria on produtos(categoria_id);
 create index if not exists idx_variacoes_produto on variacoes(produto_id);
 create index if not exists idx_itens_pedido on itens_pedido(pedido_id);
 create index if not exists idx_pedidos_data on pedidos(created_at);
-
--- ---------- Função: criar pedido (valida e baixa estoque numa transação) ----------
 
 create or replace function criar_pedido(p_cliente jsonb, p_itens jsonb)
 returns bigint
@@ -115,7 +104,7 @@ begin
         v_var.nome, v_var.tamanho, v_var.cor, v_var.estoque;
     end if;
 
-    v_preco := v_var.preco;   -- preço sempre vem do banco, nunca do navegador
+    v_preco := v_var.preco;
 
     update variacoes set estoque = estoque - v_qtd where id = v_var.id;
 
@@ -133,8 +122,6 @@ end;
 $$;
 
 grant execute on function criar_pedido(jsonb, jsonb) to anon, authenticated;
-
--- ---------- Função: atualizar status (cancelar devolve o estoque) ----------
 
 create or replace function atualizar_status_pedido(p_pedido_id bigint, p_status text)
 returns void
@@ -163,8 +150,6 @@ end;
 $$;
 
 grant execute on function atualizar_status_pedido(bigint, text) to authenticated;
-
--- ---------- Função: relatório de vendas ----------
 
 create or replace function relatorio_vendas(p_dias integer default 30)
 returns jsonb
@@ -211,10 +196,6 @@ $$;
 
 grant execute on function relatorio_vendas(integer) to authenticated;
 
--- ---------- Segurança (RLS) ----------
--- Visitantes: só leem o catálogo. Pedidos só entram pela função criar_pedido.
--- Usuários logados (a dona da loja): acesso total.
-
 alter table categorias   enable row level security;
 alter table produtos     enable row level security;
 alter table variacoes    enable row level security;
@@ -238,8 +219,6 @@ drop policy if exists "admin pedidos" on pedidos;
 create policy "admin pedidos" on pedidos for all to authenticated using (true) with check (true);
 drop policy if exists "admin itens" on itens_pedido;
 create policy "admin itens" on itens_pedido for all to authenticated using (true) with check (true);
-
--- ---------- Storage: bucket de fotos dos produtos ----------
 
 insert into storage.buckets (id, name, public)
 values ('produtos', 'produtos', true)

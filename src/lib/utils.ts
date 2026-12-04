@@ -52,7 +52,6 @@ export function linkWhatsApp(mensagem: string) {
   return `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
 }
 
-// Ordena tamanhos na ordem natural (PP, P, M, G...) e números (36, 38...)
 export function ordenarTamanhos(tamanhos: string[]) {
   const ordem = [TAMANHO_UNICO, ...TAMANHOS_PADRAO];
   return [...tamanhos].sort((a, b) => {
@@ -67,12 +66,10 @@ export function estoqueBaixo(estoque: number) {
   return estoque > 0 && estoque <= ESTOQUE_BAIXO;
 }
 
-// "M / Azul", ou só "M" quando a peça não tem cor cadastrada
 export function descreverVariacao(tamanho: string, cor: string) {
   return cor !== COR_UNICA ? `${tamanho} / ${cor}` : tamanho;
 }
 
-// Classe dos botões/links de filtro em formato de pílula (loja e painel)
 export function classeFiltro(ativo: boolean, extra?: string) {
   const base = extra ? `rounded-full border px-4 py-1.5 text-sm ${extra}` : 'rounded-full border px-4 py-1.5 text-sm';
   return `${base} ${ativo ? 'border-ameixa bg-ameixa text-white' : 'border-ameixa/15 hover:border-ameixa'}`;

@@ -15,7 +15,6 @@ export function FormProduto({ produto, categorias }: { produto?: Produto; catego
   const inputFotos = useRef<HTMLInputElement>(null);
   const variacoesIniciais = produto?.variacoes ?? [];
 
-  // Dados básicos
   const [nome, setNome] = useState(produto?.nome ?? '');
   const [descricao, setDescricao] = useState(produto?.descricao ?? '');
   const [preco, setPreco] = useState(produto?.preco?.toString() ?? '');
@@ -24,11 +23,9 @@ export function FormProduto({ produto, categorias }: { produto?: Produto; catego
   const [ativo, setAtivo] = useState(produto?.ativo ?? true);
   const [destaque, setDestaque] = useState(produto?.destaque ?? false);
 
-  // Fotos
   const [imagens, setImagens] = useState<string[]>(produto?.imagens ?? []);
   const [enviandoFotos, setEnviandoFotos] = useState(false);
 
-  // Tamanhos, cores e estoque
   const [tamanhoUnico, setTamanhoUnico] = useState(produto?.tamanho_unico ?? false);
   const [tamanhos, setTamanhos] = useState<string[]>(() => {
     const t = Array.from(new Set(variacoesIniciais.map((v) => v.tamanho))).filter((t) => t !== TAMANHO_UNICO);
@@ -51,7 +48,6 @@ export function FormProduto({ produto, categorias }: { produto?: Produto; catego
   const rotuloSalvar = produto ? 'Salvar alterações' : 'Cadastrar produto';
   const opcoesTamanho = ordenarTamanhos(Array.from(new Set([...TAMANHOS_PADRAO, ...tamanhos])));
 
-  // ---------- Fotos ----------
   async function enviarFotos(arquivos: FileList | null) {
     if (!arquivos?.length) return;
     setEnviandoFotos(true);
@@ -76,7 +72,6 @@ export function FormProduto({ produto, categorias }: { produto?: Produto; catego
     setImagens((atual) => [atual[i], ...atual.filter((_, j) => j !== i)]);
   }
 
-  // ---------- Tamanhos / cores ----------
   function alternarTamanho(t: string) {
     setTamanhos((atual) => (atual.includes(t) ? atual.filter((x) => x !== t) : ordenarTamanhos([...atual, t])));
   }
@@ -104,7 +99,6 @@ export function FormProduto({ produto, categorias }: { produto?: Produto; catego
     });
   }
 
-  // ---------- Salvar ----------
   async function salvar(e: React.FormEvent) {
     e.preventDefault();
     setErro('');
@@ -113,7 +107,6 @@ export function FormProduto({ produto, categorias }: { produto?: Produto; catego
     setSalvando(true);
 
     try {
-      // Gera slug único a partir do nome
       let slug = produto?.slug ?? slugify(nome);
       if (!produto) {
         const { data: existe } = await supabase.from('produtos').select('id').eq('slug', slug).maybeSingle();
@@ -143,7 +136,6 @@ export function FormProduto({ produto, categorias }: { produto?: Produto; catego
         produtoId = data.id;
       }
 
-      // Sincroniza variações: cria/atualiza as combinações atuais e apaga as que saíram
       const desejadas = tamanhosAtivos.flatMap((t) =>
         cores.map((c) => ({ produto_id: produtoId!, tamanho: t, cor: c, estoque: Math.max(0, estoque[chave(t, c)] ?? 0) })),
       );
@@ -173,7 +165,6 @@ export function FormProduto({ produto, categorias }: { produto?: Produto; catego
   return (
     <form onSubmit={salvar} className="grid gap-6 lg:grid-cols-[1fr_320px]">
       <div className="space-y-6">
-        {/* Informações */}
         <section className="card space-y-4 p-6">
           <h2 className="text-2xl">Informações</h2>
           <div>
@@ -204,7 +195,6 @@ export function FormProduto({ produto, categorias }: { produto?: Produto; catego
           </div>
         </section>
 
-        {/* Fotos */}
         <section className="card space-y-4 p-6">
           <div className="flex items-center justify-between">
             <h2 className="text-2xl">Fotos</h2>
@@ -213,7 +203,6 @@ export function FormProduto({ produto, categorias }: { produto?: Produto; catego
           <div className="grid grid-cols-3 gap-3 sm:grid-cols-5">
             {imagens.map((url, i) => (
               <div key={url} className="group relative aspect-[3/4] overflow-hidden rounded-lg border border-ameixa/10">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={url} alt="" className="h-full w-full object-cover" />
                 {i === 0 && <span className="absolute left-1.5 top-1.5 rounded bg-ameixa/80 px-1.5 py-0.5 text-[10px] text-white">Capa</span>}
                 <div className="absolute inset-x-0 bottom-0 flex justify-between bg-gradient-to-t from-black/60 p-1.5 opacity-0 transition group-hover:opacity-100">
@@ -235,7 +224,6 @@ export function FormProduto({ produto, categorias }: { produto?: Produto; catego
           <input ref={inputFotos} type="file" accept="image/*" multiple hidden onChange={(e) => enviarFotos(e.target.files)} />
         </section>
 
-        {/* Tamanhos, cores e estoque */}
         <section className="card space-y-5 p-6">
           <h2 className="text-2xl">Tamanhos e estoque</h2>
 
@@ -318,7 +306,6 @@ export function FormProduto({ produto, categorias }: { produto?: Produto; catego
         </section>
       </div>
 
-      {/* Lateral */}
       <aside className="space-y-4 lg:sticky lg:top-6 lg:h-fit">
         <section className="card space-y-3 p-6">
           <label className="flex items-center justify-between text-sm">

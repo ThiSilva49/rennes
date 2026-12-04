@@ -1,9 +1,7 @@
 import { Shirt } from 'lucide-react';
 
-// Foto do produto ou, enquanto não houver foto, um tecido liso com o nome da peça.
 export function ImagemProduto({ src, alt, className = '' }: { src?: string | null; alt: string; className?: string }) {
   if (src) {
-    // eslint-disable-next-line @next/next/no-img-element
     return <img src={src} alt={alt} draggable={false} className={`h-full w-full object-cover ${className}`} loading="lazy" />;
   }
   return (

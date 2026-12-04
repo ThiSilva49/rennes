@@ -1,4 +1,3 @@
-// Faz uma cópia da foto voar até o botão da sacola e avisa o cabeçalho.
 export function voarParaSacola(origem: HTMLElement | null) {
   const destino = document.querySelector<HTMLElement>('[data-sacola]');
   if (!origem || !destino || matchMedia('(prefers-reduced-motion: reduce)').matches) {

@@ -4,8 +4,6 @@ import { useEffect, useState } from 'react';
 
 const formatoMoeda = { minimumFractionDigits: 2, maximumFractionDigits: 2 };
 
-// Número que conta do zero até o valor ao abrir a página.
-// Em valores de dinheiro, o "R$" fica menor para o número caber no card.
 export function Contador({ valor, moeda = false }: { valor: number; moeda?: boolean }) {
   const [atual, setAtual] = useState(valor);
 

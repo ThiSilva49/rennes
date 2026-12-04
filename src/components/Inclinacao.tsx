@@ -2,7 +2,6 @@
 
 import { useRef } from 'react';
 
-// Inclina o conteúdo em 3D seguindo o ponteiro, como se a peça estivesse na mão.
 export function Inclinacao({ children, className = '', max = 7 }: { children: React.ReactNode; className?: string; max?: number }) {
   const ref = useRef<HTMLDivElement>(null);
 

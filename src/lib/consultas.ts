@@ -1,4 +1,3 @@
-// Colunas usadas nos selects do Supabase, compartilhadas entre loja e painel.
 export const CAMPOS_CATEGORIA = 'id, nome, slug';
 export const CAMPOS_VARIACAO = 'id, produto_id, tamanho, cor, estoque';
 export const CAMPOS_PRODUTO = `*, categorias(${CAMPOS_CATEGORIA}), variacoes(${CAMPOS_VARIACAO})`;

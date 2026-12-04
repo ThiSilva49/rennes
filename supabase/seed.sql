@@ -1,6 +1,3 @@
--- Dados de exemplo (opcional). Rode depois do schema.sql.
--- As fotos podem ser adicionadas depois pelo painel admin.
-
 insert into categorias (nome, slug) values
   ('Vestidos', 'vestidos'),
   ('Blusas', 'blusas'),

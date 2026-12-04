@@ -17,16 +17,13 @@
   .card { @apply rounded-2xl bg-white shadow-[0_1px_2px_rgba(42,22,48,.06)] ring-1 ring-ameixa/[.07]; }
 }
 
-/* ---------- Animações ---------- */
 @keyframes palavra-sobe { from { transform: translateY(105%); } to { transform: none; } }
 @keyframes aparece { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes arara-desce { from { opacity: 0; transform: translateY(-36px); } to { opacity: 1; transform: none; } }
-/* peça balançando no cabide até parar */
 @keyframes balanco {
   0% { transform: rotate(16deg); } 28% { transform: rotate(-9deg); } 50% { transform: rotate(5deg); }
   70% { transform: rotate(-2.5deg); } 86% { transform: rotate(1deg); } 100% { transform: rotate(0); }
 }
-/* card sendo pendurado ao entrar na tela */
 @keyframes pendurar {
   0% { opacity: 0; transform: translateY(-18px) rotate(-3deg); }
   60% { opacity: 1; transform: translateY(2px) rotate(1.2deg); }

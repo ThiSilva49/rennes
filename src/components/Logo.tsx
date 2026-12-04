@@ -1,4 +1,3 @@
-// Marca: "lennes" em caixa baixa com o furo de etiqueta no lugar do pingo.
 export function Logo({ className = '' }: { className?: string }) {
   return (
     <span className={`inline-flex items-start font-display font-black leading-none tracking-tight ${className}`}>

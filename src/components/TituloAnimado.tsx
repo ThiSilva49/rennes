@@ -1,6 +1,5 @@
 import { Fragment } from 'react';
 
-// Título que sobe palavra por palavra, como quem levanta uma peça da arara.
 export function TituloAnimado({ texto, className = '' }: { texto: string; className?: string }) {
   return (
     <h1 className={className} aria-label={texto}>
